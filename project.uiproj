@@ -1,0 +1,6 @@
+{
+  "Name": "LeaveRequests",
+  "ProjectType": "Process",
+  "Description": "Decides weekly leave requests and emails HR one summary.",
+  "MainFile": "Main.xaml"
+}
