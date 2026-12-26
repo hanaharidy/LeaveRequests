@@ -106,7 +106,7 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Sequence DisplayName="... When" sap:VirtualizedContainerService.HintSize="649.6,259.2" sap2010:WorkflowViewState.IdRef="Sequence_3">
+    <Sequence DisplayName="When Request Is Decided" sap:VirtualizedContainerService.HintSize="649.6,259.2" sap2010:WorkflowViewState.IdRef="Sequence_3">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -121,7 +121,7 @@
         </ui:InvokeWorkflowFile.Arguments>
       </ui:InvokeWorkflowFile>
     </Sequence>
-    <Sequence DisplayName="... Then" sap:VirtualizedContainerService.HintSize="649.6,319.2" sap2010:WorkflowViewState.IdRef="Sequence_4">
+    <Sequence DisplayName="Then Check Result" sap:VirtualizedContainerService.HintSize="649.6,319.2" sap2010:WorkflowViewState.IdRef="Sequence_4">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>

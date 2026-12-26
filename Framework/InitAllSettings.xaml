@@ -126,14 +126,14 @@
             </sap:WorkflowViewStateService.ViewState>
             <If sap2010:Annotation.AnnotationText="Fail fast if a required section is missing from the configuration file." Condition="[ConfigSections.ContainsKey(Section)]" DisplayName="If configuration section exists" sap2010:WorkflowViewState.IdRef="If_1">
               <If.Then>
-                <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                <Sequence DisplayName="Read Section Entries" sap2010:WorkflowViewState.IdRef="Sequence_13">
                   <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, x:Object)" CurrentIndex="{x:Null}" DisplayName="For each configuration entry" sap2010:WorkflowViewState.IdRef="ForEach`1_4" Values="[ConfigSections(Section)]">
                     <ui:ForEach.Body>
                       <ActivityAction x:TypeArguments="scg:KeyValuePair(x:String, x:Object)">
                         <ActivityAction.Argument>
                           <DelegateInArgument x:TypeArguments="scg:KeyValuePair(x:String, x:Object)" Name="ConfigEntry" />
                         </ActivityAction.Argument>
-                        <Sequence DisplayName="Body" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                        <Sequence DisplayName="Add Config Entry" sap2010:WorkflowViewState.IdRef="Sequence_14">
                           <Assign DisplayName="Add Config key/value pair" sap2010:WorkflowViewState.IdRef="Assign_15">
                             <Assign.To>
                               <OutArgument x:TypeArguments="x:Object">[out_Config(ConfigEntry.Key.Trim)]</OutArgument>
@@ -149,7 +149,7 @@
                 </Sequence>
               </If.Then>
               <If.Else>
-                <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                <Sequence DisplayName="Report Missing Section" sap2010:WorkflowViewState.IdRef="Sequence_12">
                   <Throw DisplayName="Throw ConfigSectionNotFound Exception" Exception="[New Exception(&quot;Section '&quot; + Section + &quot;' was not found in the configuration file &quot; + in_ConfigFile)]" sap2010:WorkflowViewState.IdRef="Throw_1" />
                 </Sequence>
               </If.Else>
