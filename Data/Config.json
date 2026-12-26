@@ -1,10 +1,21 @@
 {
   "Settings": {
-    "logF_BusinessProcessName": "Framework"
+    "logF_BusinessProcessName": "LeaveRequests",
+    "InputFilePath": "Data/LeaveRequests.xlsx",
+    "OutputFilePath": "Data/Output/LeaveResults.xlsx",
+    "SheetName": "Requests",
+    "CredentialAssetName": "LeaveRobotMail",
+    "CredentialAssetFolder": "Shared",
+    "SmtpServer": "smtp.gmail.com",
+    "SmtpPort": 587,
+    "MailTo": "",
+    "MailSubject": "Leave requests summary"
   },
   "Constants": {
-    "MaxRetryNumber": 0,
-    "MaxConsecutiveSystemExceptions": 0,
+    "MaxRetryNumber": 1,
+    "MaxConsecutiveSystemExceptions": 4,
+    "WriteRetryCount": 3,
+    "WriteRetryWaitSeconds": 2,
     "ExScreenshotsFolderPath": "Exceptions_Screenshots",
     "LogMessage_GetTransactionData": "Processing Transaction Number: ",
     "LogMessage_GetTransactionDataError": "Error getting transaction data for Transaction Number: ",
@@ -14,6 +25,6 @@
     "ExceptionMessage_ConsecutiveErrors": "The maximum number of consecutive system exceptions was reached. ",
     "RetryNumberGetTransactionItem": 2,
     "RetryNumberSetTransactionStatus": 2,
-    "ShouldMarkJobAsFaulted": false
+    "ShouldMarkJobAsFaulted": true
   }
 }
