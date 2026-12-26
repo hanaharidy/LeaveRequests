@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="DecideLeaveRequest" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="DecideLeaveRequest" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="out_NewBalance" Type="OutArgument(s:Nullable(x:Decimal))" />
     <x:Property Name="out_Status" Type="OutArgument(x:String)" />
@@ -88,25 +88,24 @@
       <AssemblyReference>System.Linq.Expressions</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="DecideLeaveRequest" sap:VirtualizedContainerService.HintSize="656.4000000000001,724.0566666666667" sap2010:WorkflowViewState.IdRef="Sequence_1">
-    <sap:WorkflowViewStateService.ViewState>
-      <scg:Dictionary x:TypeArguments="x:String, x:Object">
-        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-      </scg:Dictionary>
-    </sap:WorkflowViewStateService.ViewState>
-    <Flowchart DisplayName="Decide Leave Request" sap:VirtualizedContainerService.HintSize="633.6,660" sap2010:WorkflowViewState.IdRef="Flowchart_1">
+  <Flowchart DisplayName="Decide Leave Request" sap:VirtualizedContainerService.HintSize="633.6,660" sap2010:WorkflowViewState.IdRef="Flowchart_1">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
           <x:Boolean x:Key="IsPinned">False</x:Boolean>
           <av:Point x:Key="ShapeLocation">275,35</av:Point>
           <av:Size x:Key="ShapeSize">49.6,49.6</av:Size>
-          <av:PointCollection x:Key="ConnectorLocation">299.8,84.6 299.8,114.6 300,114.6 300,120</av:PointCollection>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
       <Flowchart.StartNode>
-        <x:Reference>__ReferenceID9</x:Reference>
+        <x:Reference>__ReferenceLog</x:Reference>
       </Flowchart.StartNode>
+      <FlowStep x:Name="__ReferenceLog">
+        <ui:LogMessage DisplayName="Log Request To Decide" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Deciding leave request. Days: &quot; + in_Days + &quot;, balance: &quot; + in_Balance]" />
+        <FlowStep.Next>
+          <x:Reference>__ReferenceID9</x:Reference>
+        </FlowStep.Next>
+      </FlowStep>
       <FlowDecision x:Name="__ReferenceID9" DisplayName="Days missing?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_1">
         <FlowDecision.Condition>
           <VisualBasicValue x:TypeArguments="x:Boolean" DisplayName="Visual basic value" ExpressionText="String.IsNullOrWhiteSpace(in_Days)" />
@@ -318,5 +317,4 @@
       <x:Reference>__ReferenceID7</x:Reference>
       <x:Reference>__ReferenceID8</x:Reference>
     </Flowchart>
-  </Sequence>
 </Activity>

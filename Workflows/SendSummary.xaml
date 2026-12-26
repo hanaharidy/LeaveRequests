@@ -195,5 +195,6 @@
         <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
       </ui:SendMail.Files>
     </ui:SendMail>
+    <ui:LogMessage DisplayName="Log Summary Sent" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Summary email sent. &quot; + out_CountsText]" />
   </Sequence>
 </Activity>
