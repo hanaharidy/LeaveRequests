@@ -147,6 +147,7 @@
         <InArgument x:TypeArguments="x:String">[String.Format("Approved: {0}, Rejected: {1}, Needs fixing: {2}, Failed: {3}, Not processed: {4}", dt_Results.AsEnumerable().Count(Function(r) r("Status").ToString = "Approved"), dt_Results.AsEnumerable().Count(Function(r) r("Status").ToString.StartsWith("Rejected")), dt_Results.AsEnumerable().Count(Function(r) r("Status").ToString.StartsWith("Needs fixing")), dt_Results.AsEnumerable().Count(Function(r) r("Status").ToString = "Failed"), dt_Results.AsEnumerable().Count(Function(r) r("Status").ToString = ""))]</InArgument>
       </Assign.Value>
     </Assign>
+    <ui:LogMessage DisplayName="Log Summary Counts" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Summary counts: &quot; + out_CountsText]" />
     <Assign DisplayName="List Needs Fixing" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_2">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[NeedsFixingList]</OutArgument>
